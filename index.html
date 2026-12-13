@@ -39,11 +39,22 @@
       <a href="#atelier">Atelier</a>
     </nav>
     <div class="header-actions">
+      <button class="bag-button menu-button" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
       <button class="bag-button" id="bagButton" type="button" aria-label="Your bag">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.5 9H7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
         <span class="bag-count" id="bagCount" hidden>0</span>
       </button>
     </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile" hidden>
+      <a href="#collection">Shop</a>
+      <a href="#collection">Categories</a>
+      <a href="#signature">Story</a>
+      <a href="#notes">Notes</a>
+      <a href="#atelier">Atelier</a>
+    </nav>
   </header>
 
   <main>

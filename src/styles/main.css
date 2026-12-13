@@ -467,7 +467,17 @@
 }
 
 @media (max-width: 767px) {
-  .hero-title { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+  /* إصلاح هيرو الجوال: ضغط النسخ حتى تدخل الطاولة أول شاشة (كانت مدفونة تحتها) */
+  .hero-inner { padding-block: var(--space-5) var(--space-7); gap: var(--space-5); }
+  .hero-title { font-size: clamp(2.3rem, 10vw, 3rem); }
+  .hero-sub { font-size: 0.98rem; margin-block-end: var(--space-5); }
+  .hero-ctas { flex-wrap: nowrap; }
+  .hero-ctas .btn { flex: 1 1 0; padding-inline: var(--space-3); font-size: 0.92rem; }
+  .trust-row { gap: var(--space-4); margin-block-start: var(--space-5); font-size: 0.8rem; }
+  .picker { flex-wrap: wrap; overflow: visible; }
+  .picker-tab { flex: 1 1 38%; justify-content: center; }
+  .bench-item { scale: 1.25; }
+  .bench-hint { display: none; }
   .notes-word-2 { opacity: 0.22; font-size: clamp(3rem, 14vw, 5rem); }
   .polaroid { inline-size: 118px; }
   .polaroid-a { inset-block-start: 4%; }

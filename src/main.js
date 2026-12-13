@@ -269,6 +269,33 @@ const syncHeader = () => headerEl?.classList.toggle('is-scrolled', window.scroll
 window.addEventListener('scroll', syncHeader, { passive: true });
 syncHeader();
 
+/* قائمة جوال (إصلاح هيرو الجوال): فتح/إغلاق بلوحة المفاتيح مع إرجاع التركيز */
+const menuBtn = document.querySelector('#menuBtn');
+const mobileMenu = document.querySelector('#mobileMenu');
+if (menuBtn && mobileMenu) {
+  const iconMenu = menuBtn.querySelector('.icon-menu');
+  const iconClose = menuBtn.querySelector('.icon-close');
+  const setOpen = (open) => {
+    mobileMenu.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (iconMenu) iconMenu.hidden = open;
+    if (iconClose) iconClose.hidden = !open;
+    headerEl?.classList.toggle('is-scrolled', open || window.scrollY > 12);
+    if (open) mobileMenu.querySelector('a')?.focus();
+  };
+  menuBtn.addEventListener('click', () => setOpen(mobileMenu.hidden));
+  mobileMenu.addEventListener('click', (e) => {
+    if (e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileMenu.hidden) {
+      setOpen(false);
+      menuBtn.focus();
+    }
+  });
+}
+
 /* Ctrl+R / Cmd+R / F5: ابدأ من جديد من الهيرو بدل إعادة تحميل المتصفح من موضعك */
 window.addEventListener('keydown', (e) => {
   const isReloadKey = e.key === 'F5' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'r' && !e.shiftKey);
